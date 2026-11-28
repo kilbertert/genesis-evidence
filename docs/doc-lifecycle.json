@@ -1,0 +1,46 @@
+{
+  "schema": "fleet.doc_lifecycle/v1",
+  "modules": {
+    "adr": {
+      "enabled": true,
+      "dir": "docs/adr",
+      "index": null,
+      "high_water_mark": 21
+    },
+    "llmdoc": {
+      "enabled": true,
+      "dir": "llmdoc"
+    },
+    "validation_receipts": {
+      "enabled": false
+    },
+    "dated_docs": {
+      "enabled": true,
+      "paths": ["docs/"],
+      "stale_days": 90
+    }
+  },
+  "archive": {
+    "mode": "in-repo",
+    "in_repo_dir": "docs/_archive"
+  },
+  "code_prefixes": ["src/", "scripts/", "ops/", "tests/"],
+  "doc_scan_prefixes": ["docs/", "llmdoc/", "ops/"],
+  "gc_roots": [
+    "README.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "GLOSSARY.md",
+    "docs/agents/",
+    "llmdoc/",
+    "src/",
+    "tests/"
+  ],
+  "protected_paths": [
+    "docs/doc-lifecycle.json",
+    "docs/deployment.md",
+    "docs/deep-link-contract.md",
+    "docs/evidence-governance-standards.md"
+  ],
+  "archived_adr_numbers": []
+}

@@ -1,0 +1,30 @@
+name: Doc Lifecycle
+
+# 文档自动减债闭环（Doc-GC）：零脚本拷贝调用 kilbertert/fleet-kit@v1（本仓归档模式）。
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  schedule:
+    - cron: "35 3 * * 0"
+  workflow_dispatch:
+
+concurrency:
+  group: doc-lifecycle-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  pr-check:
+    if: >-
+      github.event_name == 'pull_request' &&
+      (github.event.action == 'ready_for_review' || github.event.pull_request.draft == false)
+    permissions:
+      contents: read
+    uses: kilbertert/fleet-kit/.github/workflows/doc-lifecycle-pr.yml@v1
+
+  autovacuum:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    permissions:
+      contents: read
+      issues: write
+    uses: kilbertert/fleet-kit/.github/workflows/doc-lifecycle-audit.yml@v1
