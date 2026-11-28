@@ -1,7 +1,7 @@
 name: AFK Policy
 
-# Deterministic repository policy & ADR checks; required check name `Workflow policy` stays stable.
-# Legacy AFK coding/review sandbox workflows have been retired; will migrate to fleet-kit@v1 in Phase 2.
+# Deterministic repository policy & ADR checks via kilbertert/fleet-kit/actions/policy-gate@v1.
+# Composite Action preserves exact required GitHub Ruleset status check name `Workflow policy`.
 
 on:
   pull_request:
@@ -9,14 +9,13 @@ on:
     branches:
       - main
 
-permissions:
-  contents: read
-
 jobs:
   workflows:
     name: Workflow policy
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: read
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -24,15 +23,7 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
           fetch-depth: 0
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - name: Run fleet-kit policy gate
+        uses: kilbertert/fleet-kit/actions/policy-gate@v1
         with:
-          node-version: 22
-      - name: Verify the repository map is current
-        run: node .sandcastle/repo-map.check.mjs
-      - name: Verify decision records
-        env:
-          AFK_ADR_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
-        run: node .sandcastle/adr.check.mjs --base "$AFK_ADR_BASE"
-      - name: Repository-map generator self-check
-        run: node .sandcastle/repo-map.mjs --self-check
+          base_sha: ${{ github.event.pull_request.base.sha || github.event.before }}
