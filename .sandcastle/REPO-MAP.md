@@ -113,10 +113,10 @@ docs/
   condition-to-mall-tag.md
   deep-link-contract.md
   deployment.md
+  doc-lifecycle.json
   evidence-coverage-2026-10-06.md
   evidence-coverage-baseline-2026-10-07.md
-  evidence-governance-standards.md
-  ... (5 more)
+  ... (6 more)
 evals/
   README.md
   report-gold.synthetic.jsonl

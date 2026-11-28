@@ -9,8 +9,6 @@ on:
     - cron: "35 3 * * 0"
   workflow_dispatch:
 
-permissions: {}
-
 concurrency:
   group: doc-lifecycle-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
