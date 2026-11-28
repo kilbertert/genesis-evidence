@@ -20,15 +20,11 @@ jobs:
       (github.event.action == 'ready_for_review' || github.event.pull_request.draft == false)
     permissions:
       contents: read
-    uses: kilbertert/fleet-kit/.github/workflows/doc-lifecycle.yml@v1
-    with:
-      mode: pr-check
+    uses: kilbertert/fleet-kit/.github/workflows/doc-lifecycle-pr.yml@v1
 
   autovacuum:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     permissions:
       contents: read
       issues: write
-    uses: kilbertert/fleet-kit/.github/workflows/doc-lifecycle.yml@v1
-    with:
-      mode: autovacuum
+    uses: kilbertert/fleet-kit/.github/workflows/doc-lifecycle-audit.yml@v1
